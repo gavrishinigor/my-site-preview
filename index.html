@@ -315,7 +315,10 @@ article h2{margin:1.5cqw 0}
  #work{padding-top:48cqw}
  #work .stage{position:absolute;top:0;height:62cqw;mask-image:linear-gradient(transparent,black 15%,black 52%,transparent 94%)}
  #work:after{display:none}
- #draw{top:12cqw}
+ #draw,#draw[aria-pressed=true]{top:12cqw;width:44px;height:44px;padding:0;justify-content:center;border:0;background:transparent;color:var(--paper)}
+ #draw span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #draw svg{width:20px;height:20px;stroke-width:1.6;stroke-linejoin:round;opacity:.8;filter:drop-shadow(0 1px 2px #000)}
+ #draw[aria-pressed=true] svg{color:var(--accent);opacity:1}
  #work article{margin:0 auto;padding-bottom:6cqw;min-height:calc(9cqw + 187px)}
  #work article h2{font-size:clamp(32px,8.8cqw,50px);line-height:1.02}
  #headline br{display:none}
@@ -451,7 +454,15 @@ article h2{margin:1.5cqw 0}
 .mast{position:sticky;top:0;height:0;z-index:7}
 header>*{opacity:.7}
 header a:is(:hover,:focus-visible),header nav:focus-within,header nav:hover{opacity:1}
-.compact header{padding-block:0;background:rgba(9,9,9,.96)}
+.mast:before{
+ content:"";position:absolute;inset:0 0 auto;height:56px;pointer-events:none;opacity:0;
+ background:linear-gradient(#090909f5,#090909da 50%,transparent);
+ -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+ -webkit-mask-image:linear-gradient(black 48%,transparent);
+ mask-image:linear-gradient(black 48%,transparent)
+}
+.compact:before{opacity:1}
+.compact header{padding-block:0}
 .compact nav a{padding-block:0}
 .compact .cta .slash{bottom:-.18em}
 .compact .cta{transform:translateY(-1px) rotate(-2deg);min-height:34px;font-size:min(23px,5.4cqw)}
@@ -459,6 +470,7 @@ header a:is(:hover,:focus-visible),header nav:focus-within,header nav:hover{opac
 @media(min-width:621px){.compact header{font-size:16px}}
 #work,#about{scroll-margin-top:36px}
 @media(prefers-reduced-motion:no-preference){
+ .mast:before{transition:opacity .18s}
  header,header a,header nav{transition:opacity .18s,padding-block .18s,background-color .18s,font-size .18s}
 }
 
